@@ -38,7 +38,7 @@ export async function fetchJson(url, fetchFn = fetch) {
     if(!respsonse.ok){
         throw new Error(data?.reason ?? `Request failed: ${respsonse.status}`)
     }
-    
+
     return data;
 }
 
@@ -48,5 +48,14 @@ export async function fetchJson(url, fetchFn = fetch) {
 //   - both requests AT THE SAME TIME (Promise.all)
 //   - each answer has .hourly -> toRows -> then joinByTime(air, weather)
 export async function getForecast(city, fetchFn = fetch) {
+
+    const urls = buildUrls(city);
+
+    const [air, weather]  = await Promise.all([fetchJson(urls.air,fetchFn), fetchJson(urls.weather, fetchFn)])
+
+    const airRow = toRows(air.hourly);
+    const weatherRow = toRows(weather.hourly);
+
+    return joinByTime(airRow, weatherRow);
 
 }
