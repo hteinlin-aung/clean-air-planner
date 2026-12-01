@@ -59,3 +59,13 @@ export async function getForecast(city, fetchFn = fetch) {
     return joinByTime(airRow, weatherRow);
 
 }
+
+
+
+// cities.js
+//    ↓ selected city
+// getForecast(city)
+//    ├─ buildUrls(city) → air URL + weather URL
+//    ├─ fetchJson(...)  → air response + weather response
+//    ├─ toRows(...)     → one row per hour for each response
+//    └─ joinByTime(...) → clean combined hourly rows
