@@ -26,7 +26,23 @@ export function buildUrls(city) {
 //   In the app you call fetchJson(url) and the real fetch is used.
 export async function fetchJson(url, fetchFn = fetch) {
 
+    const respsonse = await fetchFn(url);
+    let data = null;
+
+    try{
+        data = await respsonse.json();
+    }catch(err){
+        // Keep data as null if the response body isn't valid JSON.
+    }
+
+    if(!respsonse.ok){
+        throw new Error(data?.reason ?? `Request failed: ${respsonse.status}`)
+    }
+    
+    return data;
 }
+
+
 
 // getForecast(city, fetchFn = fetch) -> the joined rows for that city.
 //   - both requests AT THE SAME TIME (Promise.all)
