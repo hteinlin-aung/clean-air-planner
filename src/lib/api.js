@@ -9,6 +9,12 @@ import { toRows, joinByTime } from "./rows.js"
 //   look up encodeURIComponent.
 export function buildUrls(city) {
 
+    const location = `latitude=${city.lat}&longitude=${city.lon}&timezone=${encodeURIComponent(city.timezone)}&forecast_days=3`;
+
+    return {
+        air: `https://air-quality-api.open-meteo.com/v1/air-quality?${location}&hourly=us_aqi,pm2_5`,
+        weather: `https://api.open-meteo.com/v1/forecast?${location}&hourly=temperature_2m,apparent_temperature,precipitation_probability`
+      }
 }
 
 // fetchJson(url, fetchFn = fetch) -> the JSON body.
