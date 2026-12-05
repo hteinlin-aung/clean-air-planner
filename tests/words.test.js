@@ -21,6 +21,11 @@ describe("dayLabel", () => {
     expect(dayLabel("2026-12-02T05:00", "2026-11-27T08:00"))
       .toBe("Wed 2 Dec")
   })
+
+  test("tomorrow across the end of a month -> Tomorrow", () => {
+    expect(dayLabel("2026-12-01T05:00", "2026-11-30T20:00"))
+      .toBe("Tomorrow")
+  })
 })
 
 describe("describeWindow", () => {

@@ -21,8 +21,6 @@ export function dayLabel(time, now){
         timeZone: "UTC"
     }).formatToParts(timeDate);
 
-    // const dateParts = Object.entries(parts).map(part => [part.type, part.value])
-
     const pairs = parts.map(part => [part.type, part.value])
     const dateParts = Object.fromEntries(pairs)
 
