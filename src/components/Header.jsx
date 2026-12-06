@@ -4,7 +4,7 @@ export default function Header() {
     return(
         <AppBar position="static">
             <Toolbar>
-                <Typography variant="=h6" component="h1">
+                <Typography variant="h6" component="h1">
                     Clean Air Planner
                 </Typography>
             </Toolbar>
