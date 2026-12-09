@@ -1,6 +1,6 @@
 // Task 5 — src/lib/time.js
 import { describe, test, expect } from "vitest"
-import { nextHour, hourOf } from "../src/lib/time.js"
+import { nextHour, hourOf, nowHour } from "../src/lib/time.js"
 
 describe("nextHour", () => {
   test("adds one hour", () => {
@@ -22,5 +22,23 @@ describe("hourOf", () => {
     expect(hourOf("2026-11-27T06:00")).toBe(6)
     expect(hourOf("2026-11-27T18:00")).toBe(18)
     expect(hourOf("2026-11-27T00:00")).toBe(0)
+  })
+})
+
+
+describe("nowHour", () => {
+  test("gets Bangkok's date and hour", () => {
+    expect(nowHour("Asia/Bangkok", new Date("2026-12-04T10:30:00Z")))
+      .toBe("2026-12-04T17:00")
+  })
+
+  test("gets Yangon's date and hour", () => {
+    expect(nowHour("Asia/Yangon", new Date("2026-12-04T10:30:00Z")))
+      .toBe("2026-12-04T17:00")
+  })
+
+  test("handles a different local day", () => {
+    expect(nowHour("Asia/Bangkok", new Date("2026-12-04T20:00:00Z")))
+      .toBe("2026-12-05T03:00")
   })
 })

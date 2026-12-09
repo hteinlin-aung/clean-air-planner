@@ -2,6 +2,7 @@
 //  aqi.js — Task 7
 // ============================================================
 
+// ---{ 5 }---
 // aqiCategory(aqi) -> { level, label, color }
 //   The table is in SPEC.md, section 5.
 //   aqiCategory(66)   -> { level: 2, label: "Moderate", color: "#ffff00" }

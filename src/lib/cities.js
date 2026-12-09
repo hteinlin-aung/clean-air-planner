@@ -4,6 +4,8 @@
 //  Each city: { id, name, lat, lon, timezone }
 // ============================================================
 
+
+// ---{ 6 }---
 export const cities = [
     {
         id: "bangkok",

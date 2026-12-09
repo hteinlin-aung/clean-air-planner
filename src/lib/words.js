@@ -1,3 +1,4 @@
+// ---{ 13 }---
 //This is like a little label maker. It doesn’t fetch the forecast or decide which time is best.
 //It takes a date or a chosen window and makes it easier for a person to read.
 //So words.js is the project’s presentation helper: 
@@ -28,9 +29,9 @@ export function dayLabel(time, now){
 }
 
 
+// ---{ 14 }---
 //A window is the block of good hours chosen by bestWindow
 //describeWindow takes that window and turns it into a friendly sentence -> Tomorrow 05:00–07:00
-
 export function describeWindow(window, now){
     if(window === null){
         return "No good time in the next 3 days"

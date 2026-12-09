@@ -3,6 +3,7 @@
 // ============================================================
 import { toRows, joinByTime } from "./rows.js"
 
+// ---{ 7 }---
 // buildUrls(city) -> { air: "...", weather: "..." }
 //   The exact strings for Bangkok are in tests/api.test.js.
 //   The timezone "Asia/Bangkok" must become "Asia%2FBangkok":
@@ -17,6 +18,7 @@ export function buildUrls(city) {
       }
 }
 
+// ---{ 8 }---
 // fetchJson(url, fetchFn = fetch) -> the JSON body.
 //   - call fetchFn(url)
 //   - read the body as JSON. If THAT fails (the body is not JSON), use null.
@@ -43,7 +45,7 @@ export async function fetchJson(url, fetchFn = fetch) {
 }
 
 
-
+// ---{ 9 }---
 // getForecast(city, fetchFn = fetch) -> the joined rows for that city.
 //   - both requests AT THE SAME TIME (Promise.all)
 //   - each answer has .hourly -> toRows -> then joinByTime(air, weather)

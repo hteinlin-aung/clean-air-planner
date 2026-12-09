@@ -2,6 +2,7 @@
 //  rows.js — Tasks 5 and 6
 // ============================================================
 
+// ---{ 3 }---
 // toRows(hourly) -> one object per hour.
 //   IN:  { time: ["T1", "T2"], us_aqi: [68, 67], pm2_5: [17.2, 16.6] }
 //   OUT: [ { time: "T1", us_aqi: 68, pm2_5: 17.2 },
@@ -27,6 +28,7 @@ export function toRows(hourly) {
     return rows;
 }
 
+// ---{ 4 }---
 // joinByTime(airRows, weatherRows) -> one clean row per hour.
 //   IN:  airRows     [ { time, us_aqi, pm2_5 }, ... ]
 //        weatherRows [ { time, temperature_2m, apparent_temperature, precipitation_probability }, ... ]

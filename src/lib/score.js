@@ -2,6 +2,7 @@
 //  score.js — Task 11
 // ============================================================
 
+// ---{ 10 }---
 // scoreHour(row) -> a whole number from 0 to 100.
 //   row is one joined row: { time, aqi, pm25, temp, feelsLike, rain }
 //   The formula is in SPEC.md, section 5.
