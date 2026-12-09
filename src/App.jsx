@@ -11,6 +11,10 @@ import Footer from "./components/Footer.jsx"
 import { cities } from "./lib/cities.js"
 import Controls from "./components/Controls.jsx"
 import { useForecast } from "./hooks/useForecast.js"
+import BestTimeCard from "./components/BestTimeCard.jsx"
+import { nowHour } from "./lib/time.js"
+import { bestWindow } from "./lib/window.js"
+
 
 export default function App(){
 
@@ -18,8 +22,12 @@ export default function App(){
     const[hours, setHours] = useState(2);
 
     const selectedCity = cities.find(city => city.id === cityId);
-
     const forecast = useForecast(selectedCity);
+
+    const now = nowHour(selectedCity.timezone)
+    const best = forecast.status === "ready"
+    ? bestWindow(forecast.rows, { hours, from: now })
+    : null
 
     return(
         <>
@@ -48,7 +56,7 @@ export default function App(){
                 )}
 
                 {forecast.status === "ready" && (
-                <Typography>{forecast.rows.length} hours loaded</Typography>
+                <BestTimeCard window={best} now={now} hours={hours} />
                 )}
 
             </Container>
