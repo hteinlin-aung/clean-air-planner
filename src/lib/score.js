@@ -9,7 +9,7 @@
 //   scoreHour({ aqi: 66, rain: 0, feelsLike: 29, ... }) -> 92
 export function scoreHour(row) {
 
-    const {time, aqi, pm25, temp, feelsLike, rain} = row;
+    const { aqi, feelsLike, rain} = row;
 
     const aqiPenalty = 0.5 * Math.max(0, aqi - 50);
     const rainPenalty = 0.3 * rain;

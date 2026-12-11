@@ -16,6 +16,7 @@ import { nowHour } from "./lib/time.js"
 import { bestWindow } from "./lib/window.js"
 import { chartData } from "./lib/chart.js"
 import AqiChart from "./components/AqiChart.jsx"
+import CompareTable from "./components/CompareTable.jsx"
 
 
 export default function App(){
@@ -49,12 +50,10 @@ export default function App(){
                     onHoursChange={setHours}
                 />
 
-
-                <Typography sx={{ mt: 2 }}>
-                    {selectedCity.name} · {hours} {hours === 1 ? "hour" : "hours"}
+                <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
+                    Best time in {selectedCity.name} · {hours} {hours === 1 ? "hour" : "hours"}
                 </Typography>
 
-                
                 {forecast.status === "loading" && <CircularProgress />}
 
                 {forecast.status === "error" && (
@@ -63,10 +62,12 @@ export default function App(){
 
                 {forecast.status === "ready" && (
                     <>
-                        <BestTimeCard window={best} now={now} hours={hours} />
+                        <BestTimeCard window={best} now={now} />
                         <AqiChart data={data} window={best} />
                     </>
                 )}
+
+                <CompareTable hours={hours} />
 
             </Container>
 

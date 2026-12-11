@@ -13,15 +13,6 @@ import {
 
 export default function AqiChart({ data, window }) {
 
-    // const startLabel = window?.rows[0]?.time.slice(11, 16)
-    // const endLabel = window?.rows.at(-1)?.time.slice(11, 16)
-
-    // const showHighlight =
-    //     window !== null &&
-    //     data.some(item => item.label === startLabel) &&
-    //     data.some(item => item.label === endLabel)
-
-
     const firstWindowRow = window?.rows[0]
     const lastWindowRow = window?.rows.at(-1)
 

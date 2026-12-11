@@ -28,17 +28,17 @@ export function buildUrls(city) {
 //   In the app you call fetchJson(url) and the real fetch is used.
 export async function fetchJson(url, fetchFn = fetch) {
 
-    const respsonse = await fetchFn(url);
+    const response = await fetchFn(url);
     let data = null;
 
     try{
-        data = await respsonse.json();
-    }catch(err){
+        data = await response.json();
+    }catch{
         // Keep data as null if the response body isn't valid JSON.
     }
 
-    if(!respsonse.ok){
-        throw new Error(data?.reason ?? `Request failed: ${respsonse.status}`)
+    if(!response.ok){
+        throw new Error(data?.reason ?? `Request failed: ${response.status}`)
     }
 
     return data;

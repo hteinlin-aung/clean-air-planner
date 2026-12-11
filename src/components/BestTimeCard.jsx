@@ -5,7 +5,7 @@ import { describeWindow } from "../lib/words.js"
 
 
 // ----{ 19 }----
-export default function BestTimeCard({window, now, hours}){
+export default function BestTimeCard({window, now}){
 
     if(window === null){
         return(

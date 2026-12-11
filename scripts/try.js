@@ -14,15 +14,6 @@ for(const city of cities){
         continue;
     }
 
-    // const hourText = new Intl.DateTimeFormat("en-GB", {
-    //     timeZone: city.timezone,
-    //     hour: "2-digit",
-    //     hourCycle: "h23"
-    //   }).format(new Date())
-
-    // const from = `${rows[0].time.slice(0, 10)}T${hourText}:00`
-//                           extracts YYYY-MM-DD
-
     const from = nowHour(city.timezone);
 
     const window = bestWindow(rows, { hours: 2, from });

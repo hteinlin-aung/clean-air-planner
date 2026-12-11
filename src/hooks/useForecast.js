@@ -6,7 +6,7 @@ import { getForecast } from "../lib/api.js"
 export function useForecast(city){
 
     const [forecast, setForecast] = useState({
-        status: "loading",
+        cityId: null,
         rows: [],
         error: null
     })
@@ -14,17 +14,11 @@ export function useForecast(city){
     useEffect(() => {
         let ignore = false;
 
-        setForecast({
-            status: "loading",
-            rows: [],
-            error: null
-        })
-
         getForecast(city)
             .then(rows => {
                 if(!ignore) {
                     setForecast({
-                        status: "ready",
+                        cityId: city.id,
                         rows,
                         error: null
                     })
@@ -33,7 +27,7 @@ export function useForecast(city){
             .catch(error => {
                 if(!ignore) {
                     setForecast({
-                        status: "error",
+                        cityId: city.id,
                         rows: [],
                         error: error.message
                     })
@@ -43,7 +37,11 @@ export function useForecast(city){
             return () => {
                 ignore = true;
             }
-    }, [city.id])
+    }, [city])
 
-    return forecast;
+    if(forecast.cityId !== city.id) return { status: "loading", rows: [], error: null}
+    
+    if(forecast.error !== null) return { status: "error", rows: [], error: forecast.error };
+
+    return { status: "ready", rows: forecast.rows, error: null }
 }
