@@ -14,6 +14,8 @@ import { useForecast } from "./hooks/useForecast.js"
 import BestTimeCard from "./components/BestTimeCard.jsx"
 import { nowHour } from "./lib/time.js"
 import { bestWindow } from "./lib/window.js"
+import { chartData } from "./lib/chart.js"
+import AqiChart from "./components/AqiChart.jsx"
 
 
 export default function App(){
@@ -26,8 +28,12 @@ export default function App(){
 
     const now = nowHour(selectedCity.timezone)
     const best = forecast.status === "ready"
-    ? bestWindow(forecast.rows, { hours, from: now })
-    : null
+        ? bestWindow(forecast.rows, { hours, from: now })
+        : null
+
+    const data = forecast.status === "ready"
+        ? chartData(forecast.rows, now)
+        : []
 
     return(
         <>
@@ -52,11 +58,14 @@ export default function App(){
                 {forecast.status === "loading" && <CircularProgress />}
 
                 {forecast.status === "error" && (
-                <Alert severity="error">{forecast.error}</Alert>
+                    <Alert severity="error">{forecast.error}</Alert>
                 )}
 
                 {forecast.status === "ready" && (
-                <BestTimeCard window={best} now={now} hours={hours} />
+                    <>
+                        <BestTimeCard window={best} now={now} hours={hours} />
+                        <AqiChart data={data} window={best} />
+                    </>
                 )}
 
             </Container>
