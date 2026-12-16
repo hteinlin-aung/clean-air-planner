@@ -60,11 +60,17 @@ export default function App(){
                     <Alert severity="error">{forecast.error}</Alert>
                 )}
 
+                {forecast.status === "ready" && forecast.fromCache && (
+                <Alert severity="warning" sx={{ mb: 2 }}>
+                    You are offline. Showing the forecast saved {forecast.ageMinutes} minutes ago.
+                </Alert>
+                )}
+
                 {forecast.status === "ready" && (
-                    <>
-                        <BestTimeCard window={best} now={now} />
-                        <AqiChart data={data} window={best} />
-                    </>
+                <>
+                    <BestTimeCard window={best} now={now} />
+                    <AqiChart data={data} window={best} />
+                </>
                 )}
 
                 <CompareTable hours={hours} />

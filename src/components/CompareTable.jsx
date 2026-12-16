@@ -2,12 +2,12 @@ import { useEffect, useState } from "react"
 import { Alert, Chip, CircularProgress, Paper, Table, TableBody,
   TableCell, TableContainer, TableHead, TableRow } from "@mui/material"
 import { cities } from "../lib/cities.js"
-import { getForecast } from "../lib/api.js"
 import { nowHour } from "../lib/time.js"
 import { bestWindow } from "../lib/window.js"
 import { describeWindow } from "../lib/words.js"
 import { summarizeWindow } from "../lib/summary.js"
 import { aqiCategory } from "../lib/aqi.js"
+import { getForecastWithCache } from "../lib/cache.js"
 
 // ---- { 22 } ----
 
@@ -21,7 +21,9 @@ export default function CompareTable({ hours }) {
     useEffect(() => {
         let ignore = false
 
-    Promise.all(cities.map(city => getForecast(city)))
+    Promise.all(
+        cities.map(city => getForecastWithCache(city, localStorage))
+        )
         .then(allRows => {
             if (ignore) {
             return
@@ -29,7 +31,7 @@ export default function CompareTable({ hours }) {
     
     const results = cities.map((city, index) => ({
         city,
-        rows: allRows[index],
+        rows: allRows[index].rows,
         now: nowHour(city.timezone)
     }))
     
