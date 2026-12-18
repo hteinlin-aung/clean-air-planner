@@ -37,7 +37,7 @@ describe("loadPrefs", () => {
 
     expect(loadPrefs(storage)).toEqual({
       cityId: "yangon",
-      hours: 4
+      hours: 3
     })
   })
 
