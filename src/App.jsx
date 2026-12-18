@@ -17,12 +17,28 @@ import { bestWindow } from "./lib/window.js"
 import { chartData } from "./lib/chart.js"
 import AqiChart from "./components/AqiChart.jsx"
 import CompareTable from "./components/CompareTable.jsx"
+import { loadPrefs, savePrefs } from "./lib/prefs.js"
 
 
 export default function App(){
 
-    const[cityId, setCityId] = useState("bangkok");
-    const[hours, setHours] = useState(2);
+    const [cityId, setCityId] = useState(
+        () => loadPrefs(localStorage).cityId
+      )
+    const [hours, setHours] = useState(
+        () => loadPrefs(localStorage).hours
+      )
+
+    function changeCity(id) {
+        setCityId(id)
+        savePrefs(localStorage, { cityId: id, hours })
+      }
+      
+    function changeHours(newHours) {
+        setHours(newHours)
+        savePrefs(localStorage, { cityId, hours: newHours })
+      }
+
 
     const selectedCity = cities.find(city => city.id === cityId);
     const forecast = useForecast(selectedCity);
@@ -45,9 +61,9 @@ export default function App(){
 
                 <Controls
                     cityId={cityId}
-                    onCityChange={setCityId}
+                    onCityChange={changeCity}
                     hours={hours}
-                    onHoursChange={setHours}
+                    onHoursChange={changeHours}
                 />
 
                 <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
