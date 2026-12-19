@@ -6,8 +6,6 @@ A small web app that tells you **the best time to go outside** in the next 3 day
 
 **Live demo:** https://clean-air-planner.netlify.app/
 
-![Clean Air Planner — best time card and 24-hour AQI chart for Bangkok](docs/screenshot.png)
-
 ---
 
 ## What it does
@@ -103,30 +101,6 @@ npm run build      # build the app into dist/
 
 ---
 
-## Tests
-
-**105 tests in 12 files**, all for the logic in `src/lib/`.
-
-- The tests **never use the internet.** They use saved Open-Meteo answers (`tests/fixtures/`) and a **fake `fetch`**, so they give the same result every time.
-- The offline cache and the saved choices are tested with a **fake `localStorage`**, including a storage that always throws (full or blocked).
-- Times in the tests are fixed numbers, so a test never changes with the clock.
-- GitHub Actions runs `npm run lint`, `npm test` and `npm run build` on every push. A failing test turns the badge red.
-
-| Area | Tests |
-|---|---|
-| Sliding window (`window.js`) | 16 |
-| Offline cache (`cache.js`) | 15 |
-| AQI levels (`aqi.js`) | 13 |
-| API and URLs (`api.js`) | 12 |
-| Joining rows (`rows.js`) | 11 |
-| Saved choices (`prefs.js`) | 9 |
-| Readable text (`words.js`) | 9 |
-| Time helpers (`time.js`) | 8 |
-| Score (`score.js`) | 7 |
-| Chart data, summary, setup | 5 |
-
----
-
 ## Decisions I made
 
 - **Logic outside React.** Because the logic is in plain functions, I could write and test the whole "brain" of the app before building any screen.
@@ -144,14 +118,6 @@ npm run build      # build the app into dist/
 - The score is **my own simple formula**, not a medical or health rule.
 - Only 4 cities for now.
 - The data comes from [Open-Meteo](https://open-meteo.com/), which is free for non-commercial use (credited in the app's footer).
-
----
-
-## What I'd do next
-
-- Add more cities, or let users search for any place.
-- Fix small text details, like "1 minutes ago" → "1 minute ago".
-- Make the JavaScript bundle smaller (MUI and Recharts make it about 870 KB).
 
 ---
 
